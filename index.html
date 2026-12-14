@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Priynshu | My Profile</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            color: #252525;
+            background: linear-gradient(135deg, #fff7ed, #eef2ff);
+        }
+
+        .welcome {
+            margin: 20px 0;
+            font-family: "Brush Script MT", "Segoe Script", "URW Chancery L", cursive;
+            font-size: 56px;
+            font-style: italic;
+            font-weight: normal;
+        }
+
+        main {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .profile-photo {
+            width: 220px;
+            height: 220px;
+            object-fit: cover;
+            border: 5px solid #fff;
+            border-radius: 50%;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .photo-link {
+            display: inline-block;
+        }
+
+        .introduction {
+            max-width: 650px;
+            margin: 24px auto;
+            line-height: 1.7;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 30px 0;
+        }
+
+        .social-links a {
+            min-width: 120px;
+            padding: 12px 18px;
+            border-radius: 25px;
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+            transition: transform 0.2s ease;
+        }
+
+        .social-links a:hover,
+        .social-links a:focus {
+            transform: translateY(-3px);
+        }
+
+        .instagram { background: #d62976; }
+        .facebook { background: #1877f2; }
+        .youtube { background: #ff0000; }
+        .whatsapp { background: #25d366; }
+        .meesho { background: #9f1b76; }
+
+        footer {
+            margin-top: 40px;
+            padding: 25px 15px;
+            color: #fff;
+            background: #252525;
+        }
+
+        footer a {
+            color: #ffd166;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        @media (max-width: 600px) {
+            .welcome {
+                font-size: 38px;
+            }
+
+            .profile-photo {
+                width: 180px;
+                height: 180px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <h1 class="welcome">Welcome to my profile</h1>
+
+        <a class="photo-link" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">
+            <img
+                class="profile-photo"
+                src="profile-photo.jpeg"
+                alt="Profile photo"
+            >
+        </a>
+
+        <div class="introduction">
+            <h2>About Me</h2>
+            <p>
+                Hello! My name is Priynshu. I am a creative person who enjoys learning new
+                things, sharing ideas and connecting with people online. I am a seller on meesho.
+            </p>
+        </div>
+
+        <nav class="social-links" aria-label="Social media links">
+            <a class="instagram" href="https://www.instagram.com/priyanshu532131?knvt=MXJ0a3ZINmh6emw4NQ==" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a class="facebook" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Facebook</a>
+            <a class="youtube" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">YouTube</a>
+            <a class="whatsapp" href="https://wa.me/8400464644" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a class="meesho" href="https://www.meesho.com/VividhaHub?_ms=3.0.2" target="_blank" rel="noopener noreferrer">Meesho Shop</a>
+        </nav>
+    </main>
+
+    <footer>
+        <p>
+            Contact us:
+            <a href="mailto:ag302798@gmail.com">ag302798@gmail.com</a>
+        </p>
+        <p> profile designed by Ashish Gupta</p>
+    </footer>
+    
+</body>
+</html>
