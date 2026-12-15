@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#111210">
+    <meta name="description" content="Build strength with purpose at Bali Gym Fitness. Explore coaching, membership plans and member login.">
+    <title>Bali Gym Fitness | Strength with Purpose</title>
+    <style>
+        :root {
+            color-scheme: dark;
+            --ink: #111210;
+            --panel: #191a17;
+            --panel-light: #22231f;
+            --paper: #f4f0e8;
+            --muted: #aaa99f;
+            --orange: #f26b38;
+            --yellow: #f2bf57;
+            --line: rgba(255, 255, 255, .12);
+            --display: "Arial Narrow", Impact, sans-serif;
+            --body: Inter, "Segoe UI", Arial, sans-serif;
+        }
+
+        * { box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            margin: 0;
+            background: var(--ink);
+            color: var(--paper);
+            font-family: var(--body);
+            line-height: 1.6;
+        }
+
+        a { color: inherit; }
+        button, input { font: inherit; }
+        button, a { -webkit-tap-highlight-color: transparent; }
+
+        .shell { width: min(1160px, calc(100% - 48px)); margin: 0 auto; }
+
+        .topbar {
+            position: sticky;
+            z-index: 5;
+            top: 0;
+            border-bottom: 1px solid var(--line);
+            background: rgba(17, 18, 16, .92);
+            backdrop-filter: blur(14px);
+        }
+
+        .nav {
+            display: flex;
+            min-height: 76px;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 11px;
+            text-decoration: none;
+        }
+
+        .brand-mark {
+            display: block;
+            width: 48px;
+            height: 48px;
+            flex: 0 0 48px;
+            overflow: hidden;
+            border: 2px solid var(--orange);
+            border-radius: 50%;
+            background: var(--panel);
+        }
+
+        .brand-mark img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 24%;
+        }
+
+        .brand-name { font-size: 14px; font-weight: 900; letter-spacing: .13em; line-height: 1.15; }
+        .brand-name small { display: block; margin-top: 4px; color: var(--muted); font-size: 9px; letter-spacing: .23em; }
+
+        .nav-links { display: flex; align-items: center; gap: 30px; }
+        .nav-links a { color: #d7d4cb; font-size: 13px; text-decoration: none; transition: color .2s; }
+        .nav-links a:hover { color: var(--yellow); }
+
+        .button {
+            display: inline-flex;
+            min-height: 48px;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 0 20px;
+            border: 0;
+            border-radius: 4px;
+            background: var(--orange);
+            color: #15130f;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 900;
+            letter-spacing: .09em;
+            text-decoration: none;
+            text-transform: uppercase;
+            transition: background .2s, transform .2s;
+        }
+
+        .button:hover { background: var(--yellow); transform: translateY(-2px); }
+        .button-outline { border: 1px solid var(--line); background: transparent; color: var(--paper); }
+        .button-outline:hover { border-color: var(--yellow); background: transparent; color: var(--yellow); }
+
+        .hero {
+            position: relative;
+            min-height: 590px;
+            overflow: hidden;
+            isolation: isolate;
+            background:
+                linear-gradient(90deg, rgba(17, 18, 16, .98) 0%, rgba(17, 18, 16, .82) 48%, rgba(17, 18, 16, .18) 100%),
+                linear-gradient(0deg, var(--ink), transparent 40%),
+                url("https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=2000&q=85") center 42% / cover;
+        }
+
+        .hero::after {
+            position: absolute;
+            z-index: -1;
+            right: -110px;
+            bottom: -240px;
+            width: 600px;
+            height: 600px;
+            border: 1px solid rgba(242, 107, 56, .28);
+            border-radius: 50%;
+            box-shadow: 0 0 0 55px rgba(242, 107, 56, .035), 0 0 0 110px rgba(242, 107, 56, .025);
+            content: "";
+        }
+
+        .hero-content { max-width: 700px; padding: 105px 0 96px; }
+        .eyebrow { color: var(--yellow); font-size: 11px; font-weight: 800; letter-spacing: .24em; text-transform: uppercase; }
+
+        h1, h2, h3, p { margin-top: 0; }
+
+        h1, .section-title {
+            margin-bottom: 20px;
+            font-family: var(--display);
+            font-weight: 900;
+            letter-spacing: .015em;
+            line-height: .98;
+            text-transform: uppercase;
+        }
+
+        h1 { margin-top: 19px; font-size: clamp(58px, 9vw, 106px); }
+        h1 span { color: var(--orange); }
+        .hero-copy { max-width: 490px; margin-bottom: 29px; color: #cfcdc5; font-size: 16px; }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+        .hero-note { margin-top: 36px; color: #c5c1b6; font-size: 11px; letter-spacing: .15em; text-transform: uppercase; }
+        .hero-note strong { color: var(--yellow); }
+
+        .ticker {
+            overflow: hidden;
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+            background: #171815;
+        }
+
+        .ticker-track {
+            display: flex;
+            min-width: max-content;
+            justify-content: space-around;
+            gap: 45px;
+            padding: 16px 24px;
+            color: #d1cec4;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+        }
+
+        .ticker-track span::before { margin-right: 12px; color: var(--orange); content: "✦"; }
+
+        section { padding: 92px 0; }
+        .section-head { max-width: 660px; margin-bottom: 38px; }
+        .section-title { margin-top: 12px; font-size: clamp(40px, 6vw, 65px); }
+        .section-copy { max-width: 550px; margin-bottom: 0; color: var(--muted); font-size: 15px; }
+
+        .program-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+        .program-card {
+            min-height: 230px;
+            padding: 26px;
+            border: 1px solid var(--line);
+            background: linear-gradient(145deg, #1d1e1a, #141512);
+            transition: border-color .2s, transform .2s;
+        }
+
+        .program-card:hover { border-color: rgba(242, 107, 56, .65); transform: translateY(-4px); }
+        .program-icon { margin-bottom: 24px; color: var(--orange); font-size: 27px; }
+        .program-card h3 { margin-bottom: 8px; font-family: var(--display); font-size: 25px; letter-spacing: .04em; text-transform: uppercase; }
+        .program-card p { margin-bottom: 0; color: var(--muted); font-size: 13px; }
+
+        .gallery-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 205px; gap: 14px; }
+        .gallery-card { position: relative; min-height: 0; overflow: hidden; border: 1px solid var(--line); background: #21221e; }
+        .gallery-card img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .35s; }
+        .gallery-card:hover img { transform: scale(1.05); }
+        .gallery-card::after { position: absolute; inset: 30% 0 0; background: linear-gradient(transparent, rgba(0, 0, 0, .8)); content: ""; }
+        .gallery-card h3 { position: absolute; z-index: 1; right: 16px; bottom: 13px; left: 16px; margin: 0; font-family: var(--display); font-size: 20px; text-transform: uppercase; }
+        .gallery-card:first-child { grid-column: span 2; grid-row: span 2; }
+
+        .inspiration {
+            background: #e9e3d8;
+            color: #1b1b18;
+        }
+
+        .inspiration .eyebrow { color: #bc4e2a; }
+        .inspiration .section-copy { color: #5c5a53; }
+        .inspiration-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 34px; }
+        .inspiration-card { position: relative; min-height: 400px; overflow: hidden; background: #25231e; color: #fff; }
+        .inspiration-card img { position: absolute; width: 100%; height: 100%; inset: 0; object-fit: cover; transition: transform .5s; }
+        .inspiration-card:hover img { transform: scale(1.04); }
+        .inspiration-card::after { position: absolute; inset: 25% 0 0; background: linear-gradient(transparent, rgba(0, 0, 0, .9)); content: ""; }
+        .inspiration-caption { position: absolute; z-index: 1; right: 24px; bottom: 23px; left: 24px; }
+        .hanuman-card { display: grid; height: 400px; grid-template-columns: 1fr 1fr; background: #171613; }
+        .hanuman-card img { position: static; width: 100%; height: 100%; object-fit: contain; background: #171613; }
+        .hanuman-card::after { display: none; }
+        .hanuman-card .inspiration-caption { position: static; align-self: end; padding: 20px; }
+        .inspiration-caption span { color: var(--yellow); font-size: 10px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
+        .inspiration-caption h3 { margin: 7px 0 4px; font-family: var(--display); font-size: 31px; text-transform: uppercase; }
+        .inspiration-caption p { margin: 0; color: #ddd8cc; font-size: 12px; }
+        .photo-credit { margin: 14px 0 0; color: #68645a; font-size: 11px; }
+        .photo-credit a { text-decoration-thickness: 1px; text-underline-offset: 3px; }
+
+        .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: stretch; }
+        .price-card { position: relative; padding: 30px 26px; border: 1px solid var(--line); background: var(--panel); }
+        .price-card.featured { border-color: var(--orange); background: linear-gradient(150deg, #292019, #1a1916 60%); }
+        .popular { position: absolute; top: 0; right: 0; padding: 7px 12px; background: var(--orange); color: #18130f; font-size: 9px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
+        .plan-name { color: var(--yellow); font-size: 11px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
+        .price { margin: 18px 0 4px; font-family: var(--display); font-size: 50px; line-height: 1; }
+        .price small { color: var(--muted); font-family: var(--body); font-size: 13px; font-weight: 500; }
+        .plan-detail { min-height: 41px; margin: 0 0 21px; color: var(--muted); font-size: 12px; }
+        .plan-list { min-height: 132px; margin: 0 0 25px; padding: 0; list-style: none; }
+        .plan-list li { padding: 8px 0; border-top: 1px solid var(--line); color: #d8d5cc; font-size: 12px; }
+        .plan-list li::before { margin-right: 9px; color: var(--orange); content: "✓"; }
+        .price-card .button { width: 100%; }
+        .billing-note { margin: 20px 0 0; color: var(--muted); font-size: 11px; }
+
+        .login-section { background: #191a17; }
+        .login-layout { display: grid; grid-template-columns: .9fr 1.1fr; gap: 60px; align-items: center; }
+        .login-aside .section-title { max-width: 440px; }
+        .login-aside .section-copy { margin-bottom: 23px; }
+        .login-aside ul { padding-left: 18px; color: #d8d5cc; font-size: 13px; }
+        .login-aside li { margin: 9px 0; }
+        .login-card { padding: 30px; border: 1px solid var(--line); background: #111210; }
+        .login-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 24px; padding: 5px; background: #20211d; }
+        .login-tab { min-height: 42px; border: 0; background: transparent; color: var(--muted); cursor: pointer; font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+        .login-tab[aria-selected="true"] { background: var(--orange); color: #17130f; }
+        .login-card h3 { margin-bottom: 5px; font-family: var(--display); font-size: 27px; text-transform: uppercase; }
+        .form-note { margin-bottom: 21px; color: var(--muted); font-size: 12px; }
+        .field { margin-bottom: 15px; }
+        .field label { display: block; margin-bottom: 7px; color: #d7d4cb; font-size: 11px; font-weight: 700; }
+        .field input { width: 100%; min-height: 48px; padding: 0 13px; border: 1px solid var(--line); border-radius: 3px; outline: none; background: #1a1b18; color: var(--paper); }
+        .field input:focus { border-color: var(--yellow); box-shadow: 0 0 0 2px rgba(242, 191, 87, .12); }
+        .login-card .button { width: 100%; margin-top: 4px; }
+        .demo-warning { margin: 16px 0 0; color: #b7b2a7; font-size: 10px; line-height: 1.5; }
+        .form-status { min-height: 20px; margin: 12px 0 0; color: var(--yellow); font-size: 12px; }
+
+        footer { padding: 28px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; }
+        .footer-inner { display: flex; justify-content: space-between; gap: 18px; }
+        .footer-inner p { margin: 0; }
+        .footer-inner a { color: var(--paper); text-decoration: none; }
+
+        @media (max-width: 800px) {
+            .nav-links { gap: 16px; }
+            .nav-links a:not(.button) { font-size: 11px; }
+            .hero { min-height: 530px; background-position: 58% center; }
+            .program-grid, .pricing-grid { grid-template-columns: 1fr 1fr; }
+            .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 200px; }
+            .gallery-card:first-child { grid-column: span 2; grid-row: span 1; }
+            .price-card:last-child { grid-column: 1 / -1; }
+            .login-layout { grid-template-columns: 1fr; gap: 28px; }
+        }
+
+        @media (max-width: 560px) {
+            .shell { width: min(100% - 32px, 440px); }
+            .nav { min-height: 66px; gap: 10px; }
+            .brand-mark { width: 38px; height: 38px; flex-basis: 38px; }
+            .brand-name { font-size: 11px; }
+            .nav-links { gap: 10px; }
+            .nav-links a:not(.button) { display: none; }
+            .nav-links .button { min-height: 40px; padding: 0 12px; font-size: 10px; }
+            .hero { min-height: 510px; background-position: 62% center; }
+            .hero-content { padding: 82px 0 72px; }
+            h1 { font-size: 60px; }
+            .hero-copy { max-width: 360px; font-size: 14px; }
+            section { padding: 68px 0; }
+            .program-grid, .pricing-grid, .inspiration-grid { grid-template-columns: 1fr; }
+            .gallery-grid { grid-template-columns: 1fr; grid-auto-rows: 240px; }
+            .gallery-card:first-child { grid-column: auto; }
+            .price-card:last-child { grid-column: auto; }
+            .inspiration-card { min-height: 340px; }
+            .hanuman-card { height: 340px; }
+            .login-card { padding: 22px 18px; }
+            .footer-inner { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <nav class="nav shell" aria-label="Main navigation">
+            <a class="brand" href="#home" aria-label="Bali Gym Fitness home">
+                <span class="brand-mark"><img src="bali-gym-logo.jpg" alt=""></span>
+                <span class="brand-name">BALI GYM<small>FITNESS CLUB</small></span>
+            </a>
+            <div class="nav-links">
+                <a href="#training">Training</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#pricing">Membership</a>
+                <a href="#inspiration">Our inspiration</a>
+                <a class="button" href="#login">Member login <span aria-hidden="true">↗</span></a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+            <div class="shell">
+                <div class="hero-content">
+                    <span class="eyebrow">Discipline. Strength. Respect.</span>
+                    <h1>Earn your<br><span>strong.</span></h1>
+                    <p class="hero-copy">Good energy. Serious training. A community that shows up. Find your strength at Bali Gym Fitness.</p>
+                    <div class="hero-actions">
+                        <a class="button" href="#pricing">Explore memberships <span aria-hidden="true">↗</span></a>
+                        <a class="button button-outline" href="#training">Find your training</a>
+                    </div>
+                    <p class="hero-note"><strong>Open 7 days</strong> &nbsp;·&nbsp; Built for every body</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="ticker" aria-label="Gym highlights">
+            <div class="ticker-track">
+                <span>Train with purpose</span><span>Stronger together</span><span>Show up for yourself</span><span>Train with purpose</span>
+            </div>
+        </div>
+
+        <section id="training">
+            <div class="shell">
+                <div class="section-head">
+                    <span class="eyebrow">Find your training</span>
+                    <h2 class="section-title">Built for your<br>next level.</h2>
+                    <p class="section-copy">From your first session to a new personal best, get the space, coaching and equipment to keep progressing.</p>
+                </div>
+                <div class="program-grid">
+                    <article class="program-card">
+                        <div class="program-icon" aria-hidden="true">✦</div>
+                        <h3>Strength training</h3>
+                        <p>Free weights, racks and expert guidance to help you build real-world strength at your pace.</p>
+                    </article>
+                    <article class="program-card">
+                        <div class="program-icon" aria-hidden="true">◉</div>
+                        <h3>Personal coaching</h3>
+                        <p>One-on-one support with a plan shaped around your goals, experience and schedule.</p>
+                    </article>
+                    <article class="program-card">
+                        <div class="program-icon" aria-hidden="true">↗</div>
+                        <h3>Group sessions</h3>
+                        <p>Bring your energy to coached workouts that make consistency fun and keep the community moving.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="gallery" class="gallery-section">
+            <div class="shell">
+                <div class="section-head">
+                    <span class="eyebrow">Strength in every form</span>
+                    <h2 class="section-title">A little inspiration<br>for your next set.</h2>
+                    <p class="section-copy">A gallery of strength, effort and the discipline behind every rep.</p>
+                </div>
+                <div class="gallery-grid">
+                    <article class="gallery-card">
+                        <img src="bali-gym-logo.jpg" alt="Bodybuilder posing at the beach" loading="lazy">
+                        <h3>Built one rep at a time</h3>
+                    </article>
+                    <article class="gallery-card">
+                        <img src="gym-gallery-02.jpg" alt="Woman flexing her arm outdoors" loading="lazy">
+                        <h3>Strength has no limits</h3>
+                    </article>
+                    <article class="gallery-card">
+                        <img src="gym-gallery-03.jpg" alt="Bodybuilder flexing outside a gym" loading="lazy">
+                        <h3>Show up. Get stronger.</h3>
+                    </article>
+                    <article class="gallery-card">
+                        <img src="gym-gallery-04.jpg" alt="Bodybuilder posing at a competition" loading="lazy">
+                        <h3>Earn every win</h3>
+                    </article>
+                    <article class="gallery-card">
+                        <img src="gym-gallery-05.jpg" alt="Bodybuilder posing at the beach" loading="lazy">
+                        <h3>Keep moving forward</h3>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="inspiration" id="inspiration">
+            <div class="shell">
+                <div class="section-head">
+                    <span class="eyebrow">Strength has many stories</span>
+                    <h2 class="section-title">Rooted in courage.<br>Driven by discipline.</h2>
+                    <p class="section-copy">Inspired by the strength, devotion and dedication celebrated across India.</p>
+                </div>
+                <div class="inspiration-grid">
+                    <article class="inspiration-card hanuman-card">
+                        <img src="hanuman-ji.png" alt="Hanuman ji in a meditation pose, photo provided by the gym owner" loading="lazy">
+                        <div class="inspiration-caption">
+                            <span>Strength &amp; devotion</span>
+                            <h3>Hanuman ji</h3>
+                            <p>A symbol of courage, humility and unwavering devotion.</p>
+                        </div>
+                    </article>
+                    <article class="inspiration-card">
+                        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/SangramChougule.png/250px-SangramChougule.png" alt="Indian bodybuilding champion Sangram Chougule" loading="lazy">
+                        <div class="inspiration-caption">
+                            <span>Champion mindset</span>
+                            <h3>Sangram Chougule</h3>
+                            <p>Indian bodybuilder and Mr. Universe champion. Consistency builds champions.</p>
+                        </div>
+                    </article>
+                </div>
+                <p class="photo-credit">Hanuman ji photo provided by you. Sangram Chougule photo via <a href="https://en.wikipedia.org/wiki/File:SangramChougule.png" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>.</p>
+            </div>
+        </section>
+
+        <section id="pricing">
+            <div class="shell">
+                <div class="section-head">
+                    <span class="eyebrow">Straightforward membership</span>
+                    <h2 class="section-title">Pick your plan.<br>Put in the work.</h2>
+                    <p class="section-copy">Choose a membership that fits your routine. No hidden joining surprises.</p>
+                </div>
+                <div class="pricing-grid">
+                    <article class="price-card">
+                        <span class="plan-name">Starter</span>
+                        <p class="price">₹699 <small>/ month</small></p>
+                        <p class="plan-detail">A solid start to a stronger routine.</p>
+                        <ul class="plan-list">
+                            <li>Gym floor access</li>
+                            <li>Locker access</li>
+                            <li>Fitness orientation</li>
+                        </ul>
+                        <a class="button button-outline" href="#login" data-plan="Starter">Choose Starter</a>
+                    </article>
+                    <article class="price-card featured">
+                        <span class="popular">Most popular</span>
+                        <span class="plan-name">All access</span>
+                        <p class="price">₹1,200 <small>/ month</small></p>
+                        <p class="plan-detail">More coaching. More ways to move.</p>
+                        <ul class="plan-list">
+                            <li>Everything in Starter</li>
+                            <li>Group workout sessions</li>
+                            <li>Monthly progress check-in</li>
+                        </ul>
+                        <a class="button" href="#login" data-plan="All access">Choose All Access</a>
+                    </article>
+                    <article class="price-card">
+                        <span class="plan-name">Personal coaching</span>
+                        <p class="price">₹2,000 <small>/ month</small></p>
+                        <p class="plan-detail">Extra attention for your next goal.</p>
+                        <ul class="plan-list">
+                            <li>Everything in All Access</li>
+                            <li>One personal training session weekly</li>
+                            <li>Personalized workout plan</li>
+                        </ul>
+                        <a class="button button-outline" href="#login" data-plan="Personal coaching">Choose Coaching</a>
+                    </article>
+                </div>
+                <p class="billing-note">Prices shown in INR per month. Ask the gym team about availability, taxes and membership terms before joining.</p>
+            </div>
+        </section>
+
+        <section class="login-section" id="login">
+            <div class="shell login-layout">
+                <div class="login-aside">
+                    <span class="eyebrow">Your gym, one tap away</span>
+                    <h2 class="section-title">Good to have<br>you back.</h2>
+                    <p class="section-copy">Sign in to your member account, or use the owner portal to manage the club.</p>
+                    <ul>
+                        <li>Member access for your gym account</li>
+                        <li>Owner access for club administration</li>
+                        <li>New here? Ask us about your first visit</li>
+                    </ul>
+                </div>
+                <div class="login-card">
+                    <div class="login-tabs" role="tablist" aria-label="Choose login type">
+                        <button class="login-tab" id="user-tab" type="button" role="tab" aria-selected="true" aria-controls="login-panel" data-mode="user">User login</button>
+                        <button class="login-tab" id="owner-tab" type="button" role="tab" aria-selected="false" aria-controls="login-panel" data-mode="owner" tabindex="-1">Owner login</button>
+                    </div>
+                    <div id="login-panel" role="tabpanel" aria-labelledby="user-tab">
+                        <h3 id="form-title">Member sign in</h3>
+                        <p class="form-note" id="form-description">Welcome back. Enter your member details below.</p>
+                        <form id="login-form">
+                            <div class="field">
+                                <label for="email">Email address</label>
+                                <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="username" required>
+                            </div>
+                            <div class="field">
+                                <label for="password">Password</label>
+                                <input id="password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" minlength="6" required>
+                            </div>
+                            <button class="button" type="submit" id="submit-label">Sign in as member</button>
+                            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+                        </form>
+                        <p class="demo-warning">Demo interface only: sign-in details are not sent or saved. Connect a secure authentication service before using this form for real accounts.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="shell footer-inner">
+            <p>© <span id="year"></span> Bali Gym Fitness. Show up. Get stronger.</p>
+            <p><a href="https://github.com/Ashishkuldeepbrother" target="_blank" rel="noopener noreferrer">GitHub · @Ashishkuldeepbrother</a> &nbsp;·&nbsp; <a href="#home">Back to top ↑</a></p>
+        </div>
+    </footer>
+
+    <script>
+        const tabs = document.querySelectorAll(".login-tab");
+        const formTitle = document.getElementById("form-title");
+        const formDescription = document.getElementById("form-description");
+        const submitLabel = document.getElementById("submit-label");
+        const loginPanel = document.getElementById("login-panel");
+        const formStatus = document.getElementById("form-status");
+
+        tabs.forEach((tab) => {
+            tab.addEventListener("click", () => {
+                const isOwner = tab.dataset.mode === "owner";
+                tabs.forEach((item) => {
+                    const selected = item === tab;
+                    item.setAttribute("aria-selected", String(selected));
+                    item.tabIndex = selected ? 0 : -1;
+                });
+                loginPanel.setAttribute("aria-labelledby", tab.id);
+                formTitle.textContent = isOwner ? "Owner sign in" : "Member sign in";
+                formDescription.textContent = isOwner
+                    ? "Use your club administrator account to continue."
+                    : "Welcome back. Enter your member details below.";
+                submitLabel.textContent = isOwner ? "Sign in as owner" : "Sign in as member";
+                formStatus.textContent = "";
+            });
+        });
+
+        document.getElementById("login-form").addEventListener("submit", (event) => {
+            event.preventDefault();
+            formStatus.textContent = "Demo only — connect secure authentication to enable sign-in.";
+        });
+
+        document.querySelectorAll("[data-plan]").forEach((link) => {
+            link.addEventListener("click", () => {
+                formStatus.textContent = link.dataset.plan + " selected. Please contact the gym to complete your membership.";
+            });
+        });
+
+        document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
